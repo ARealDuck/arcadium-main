@@ -148,3 +148,17 @@ class UserAvoidedChart(Base):
     )
     user: Mapped["User"] = relationship(back_populates="avoided_charts")
     chart: Mapped["Chart"] = relationship()
+class UserStatuses(Base):
+    __tablename__ = "user_statuses"
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("users.id"), primary_key=True
+    )
+    # TODO: currently does nothing, properly handle these values within the backend and the frontend later.
+    # Gives admin/staff privileges.
+    privileged: Mapped[bool] = mapped_column(default=False)
+    # Checks if the user has verified their email (acts like the delisted status)
+    verify: Mapped[bool] = mapped_column(default=True)
+    # prevents their profile from showing up in search suggestions and from showing up on the leaderboards. (should not show up on profile.)
+    delist: Mapped[bool] = mapped_column(default=False)
+    # acts like delist but shows up on the users profile and prevents them from logging in again.
+    banned: Mapped[bool] = mapped_column(default=False)
