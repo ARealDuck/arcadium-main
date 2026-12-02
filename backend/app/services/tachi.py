@@ -11,6 +11,7 @@ class TachiError(Exception):
         super().__init__(description)
         self.status_code = status_code
 
+#TODO: when applying dynamic integrations, refactor this to pull data from the integrations table using the item_id. I dont know how I plan on doing that but fuck it we ball. -Chito
 def tachi_get(path: str, api_key: str, params: dict | None = None):
     response = httpx.get(
         f"{TACHI_BASE}{path}",
